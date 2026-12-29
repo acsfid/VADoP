@@ -1,0 +1,11 @@
+experiment_name: baseline-7
+
+logging:
+  wandb:
+    run_name: baseline-7
+
+model:
+  path: checkpoints/AutoHDR-Qwen2-7B
+
+data:
+  text_only: true

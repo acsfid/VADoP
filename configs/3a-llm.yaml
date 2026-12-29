@@ -1,0 +1,12 @@
+experiment_name: 3A-LLM
+
+logging:
+  wandb:
+    run_name: 3A-LLM
+
+model:
+  path: Qwen/Qwen3-8B
+
+data:
+  train_source: origin
+  text_only: true

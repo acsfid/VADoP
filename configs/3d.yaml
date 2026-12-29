@@ -1,0 +1,16 @@
+experiment_name: 3D
+
+logging:
+  wandb:
+    run_name: 3D
+
+model:
+  path: Qwen/Qwen3-VL-8B-Instruct
+
+training:
+  num_train_epochs: 2
+
+data:
+  train_source: synthetic_aug2
+  sample_order: shuffle
+  text_only: false

@@ -1,0 +1,16 @@
+experiment_name: 1D-TXT
+
+logging:
+  wandb:
+    run_name: 1D-TXT
+
+model:
+  path: Qwen/Qwen3-VL-2B-Instruct
+
+training:
+  num_train_epochs: 2
+
+data:
+  train_source: synthetic_aug2
+  sample_order: shuffle
+  text_only: true

@@ -1,0 +1,16 @@
+experiment_name: 3C
+
+logging:
+  wandb:
+    run_name: 3C
+
+model:
+  path: Qwen/Qwen3-VL-8B-Instruct
+
+training:
+  num_train_epochs: 1
+
+data:
+  train_source: synthetic_aug4
+  sample_order: shuffle
+  text_only: false

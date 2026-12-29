@@ -1,0 +1,99 @@
+stage: sft
+
+runtime:
+  output_dir: .outputs/sft
+  log_level: INFO
+  seed: 3407
+  debug: false
+
+logging:
+  wandb:
+    enabled: true
+    project: hdr-vlm-v3
+
+model:
+  path: checkpoints/Qwen3-VL-2B-Instruct
+  max_seq_length: 32768
+  image_size: 1024
+  load_in_4bit: true
+  load_in_8bit: false
+  full_finetuning: false
+
+lora:
+  r: 64
+  alpha: 128
+  dropout: 0.0
+  bias: none
+  target_modules: all-linear
+  modules_to_save:
+    - embed_tokens
+    - lm_head
+  finetune_vision_layers: false
+  finetune_language_layers: true
+  finetune_attention_modules: true
+  finetune_mlp_modules: true
+  use_rslora: false
+
+data:
+  root: data/SynthRubV2-Processed
+  train_split: train
+  val_split: val
+  text_only: false
+  instruction: "请帮助恢复古籍中缺失的字。"
+
+training:
+  num_train_epochs: 4
+  eval_on_start: true
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 1
+  max_grad_norm: 1.0
+  learning_rate: 0.0001
+  weight_decay: 0.001
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.03
+  logging_steps: 1
+  eval_strategy: steps
+  eval_steps: 0.0625
+  save_strategy: best
+  save_total_limit: 1
+  load_best_model_at_end: true
+  metric_for_best_model: eval_loss
+  greater_is_better: false
+  bf16: true
+  bf16_full_eval: true
+  fp16: false
+  eval_accumulation_steps: 1
+  gradient_checkpointing: unsloth
+  optim: adamw_8bit
+  report_to:
+    - wandb
+  remove_unused_columns: false
+  dataset_kwargs:
+    skip_prepare_dataset: true
+  dataset_num_proc: 4
+  dataloader_num_workers: 8
+  include_tokens_per_second: false
+  include_num_input_tokens_seen: false
+  max_steps: -1
+
+
+inference:
+  run_validation_metrics: false
+  batch_size: 3
+  load_in_4bit: false
+  load_in_8bit: false
+  dtype: bf16
+  max_new_tokens: 768
+  validation_max_new_tokens: 768
+  num_beams: 1
+  num_return_sequences: 1
+  do_sample: false
+  temperature: null
+  top_p: null
+  top_k: null
+  repetition_penalty: 1.0
+  presence_penalty: null
+  use_cache: true
+  validation_batches: 10
+  validation_batch_size: 1

@@ -1,0 +1,12 @@
+experiment_name: 6A-TXT
+
+logging:
+  wandb:
+    run_name: 6A-TXT
+
+model:
+  path: Qwen/Qwen2.5-VL-7B-Instruct
+
+data:
+  train_source: origin
+  text_only: true

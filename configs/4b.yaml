@@ -1,0 +1,12 @@
+experiment_name: 4b
+
+logging:
+  wandb:
+    run_name: 4b
+
+model:
+  path: PaddlePaddle/PaddleOCR-VL-1.5
+
+data:
+  train_source: synthetic
+  text_only: false

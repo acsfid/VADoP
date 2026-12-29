@@ -1,0 +1,27 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# agents
+.codex
+checkpoints/
+/data/*
+!/data/manifests/
+!/data/manifests/*.yaml
+!/data/samples/.gitkeep
+outputs/
+.outputs/
+wandb/
+.logs/
+logs/
+
+vast_setup.sh
+
+unsloth_compiled_cache/

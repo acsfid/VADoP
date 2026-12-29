@@ -1,0 +1,12 @@
+experiment_name: 3B
+
+logging:
+  wandb:
+    run_name: 3B
+
+model:
+  path: Qwen/Qwen3-VL-8B-Instruct
+
+data:
+  train_source: synthetic
+  text_only: false

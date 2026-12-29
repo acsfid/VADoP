@@ -1,0 +1,12 @@
+experiment_name: 1B
+
+logging:
+  wandb:
+    run_name: 1B
+
+model:
+  path: Qwen/Qwen3-VL-2B-Instruct
+
+data:
+  train_source: synthetic
+  text_only: false

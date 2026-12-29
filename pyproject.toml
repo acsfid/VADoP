@@ -1,0 +1,49 @@
+[project]
+name = "sinovisionencoder"
+version = "0.1.0"
+description = "Research scaffold for SinVien and SinVien-HDR training workflows."
+readme = "README.md"
+requires-python = ">=3.10, <3.14"
+dependencies = [
+    "bitsandbytes>=0.49.0",
+    "loguru>=0.7.3",
+    "numpy>=2.2.6",
+    "pillow>=12.1.1",
+    "PyYAML>=6.0",
+    "safetensors>=0.6.2",
+    "peft>=0.17.0",
+    "torch==2.8.0",
+    "torchmetrics>=1.8.0",
+    "transformers>=4.57.1,<5.0.0",
+    "torchvision==0.23.0",
+    "trl>=0.20.0,<0.25.0",
+    "unsloth>=2026.5.1",
+    "wandb>=0.21.0",
+    "einops>=0.8.2",
+    "albumentations>=2.0.8",
+    "datasets>=3.0.0",
+    "pytest>=9.0.2",
+    "rapidfuzz>=3.14.1",
+    "tensorboard>=2.20.0",
+    "tqdm>=4.67.3",
+    "xformers>=0.0.32.post2",
+]
+
+[tool.ruff]
+line-length = 80
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+markers = [
+    "sikubert_integration: tests that require the real SikuBERT checkpoint",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu128" # Adjust version here
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cuda" }
+torchvision = { index = "pytorch-cuda" }
+torchaudio = { index = "pytorch-cuda" }

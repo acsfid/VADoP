@@ -1,0 +1,12 @@
+experiment_name: 5B-LLM
+
+logging:
+  wandb:
+    run_name: 5B-LLM
+
+model:
+  path: Qwen/Qwen2.5-1.5B-Instruct
+
+data:
+  train_source: synthetic
+  text_only: true
